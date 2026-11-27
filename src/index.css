@@ -31,6 +31,19 @@ html, body {
   width: 100%;
 }
 
+@media print {
+  html, body {
+    overflow: visible !important;
+    overflow-x: visible !important;
+    max-width: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+}
+
 body {
   margin: 0;
   padding: 0;

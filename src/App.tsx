@@ -746,11 +746,17 @@ function App() {
             display: none;
           }
           @media print {
-            
+            @page {
+              size: A4 portrait;
+              margin: 0mm !important;
+            }
             body, html {
               background: white !important;
               margin: 0 !important;
               padding: 0 !important;
+              overflow: visible !important;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
             }
             /* Esconder la interfaz de usuario */
             header, main {
@@ -762,6 +768,13 @@ function App() {
               position: absolute;
               left: 0;
               top: 0;
+              width: 794px !important;
+              height: 1122px !important;
+              min-height: 1122px !important;
+              max-height: 1122px !important;
+              overflow: hidden !important;
+              page-break-inside: avoid !important;
+              break-inside: avoid !important;
             }
             body.printing-cv .print-wrapper-letter {
               display: none !important;
@@ -776,18 +789,13 @@ function App() {
             body.printing-letter .print-wrapper-cv {
               display: none !important;
             }
-            
-            @page {
-              margin: 0;
-              size: A4;
-            }
           }
         `}</style>
 
 
       {/* Renderizado Oculto para el PDF */}
       <div>
-        <div id="cv-pdf-content" className="print-wrapper-cv" style={{ background: 'linear-gradient(to right, #FFFFFF 516px, #005C53 516px)', color: '#333333', fontFamily: 'Arial, Helvetica, sans-serif', margin: 0, padding: 0, width: '794px', minHeight: '1122px', boxSizing: 'border-box' }}>
+        <div id="cv-pdf-content" className="print-wrapper-cv" style={{ background: 'linear-gradient(to right, #FFFFFF 516px, #005C53 516px)', color: '#333333', fontFamily: 'Arial, Helvetica, sans-serif', margin: 0, padding: 0, width: '794px', height: '1122px', minHeight: '1122px', boxSizing: 'border-box' }}>
         <style>{`
           #cv-pdf-content, #cv-pdf-content *, #cover-letter-pdf-content, #cover-letter-pdf-content * {
             box-sizing: border-box !important;
@@ -807,22 +815,22 @@ function App() {
           }
         `}</style>
         
-        <table style={{ width: '794px', borderCollapse: 'collapse', tableLayout: 'fixed' }}>
+        <table style={{ width: '794px', height: '1122px', minHeight: '1122px', borderCollapse: 'collapse', tableLayout: 'fixed' }}>
           <colgroup>
             <col style={{ width: '516px' }} />
             <col style={{ width: '278px' }} />
           </colgroup>
           <tbody>
-            <tr>
+            <tr style={{ height: '1122px', minHeight: '1122px' }}>
               {/* LEFT COLUMN (White) - 516px */}
-              <td style={{ width: '516px', padding: 0, backgroundColor: 'transparent', verticalAlign: 'top' }}>
+              <td style={{ width: '516px', height: '1122px', padding: 0, backgroundColor: 'transparent', verticalAlign: 'top' }}>
                 {/* --- Contenido izquierdo: 1 sola hoja A4 --- */}
-                <div style={{ padding: '24px 28px 15px 28px', width: '100%', boxSizing: 'border-box' }}>
+                <div style={{ padding: '20px 24px 10px 24px', width: '100%', boxSizing: 'border-box' }}>
                   {/* Header / Name */}
-                  <div style={{ marginBottom: '20px' }}>
-                    <h1 style={{ fontSize: '22pt', margin: '0 0 4px', color: '#333333', fontWeight: '900', letterSpacing: 'normal', textTransform: 'uppercase', lineHeight: '1.1' }}>{baseCV.name}</h1>
+                  <div style={{ marginBottom: '12px' }}>
+                    <h1 style={{ fontSize: '20pt', margin: '0 0 2px', color: '#333333', fontWeight: '900', letterSpacing: 'normal', textTransform: 'uppercase', lineHeight: '1.1' }}>{baseCV.name}</h1>
                     
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 14px', fontSize: '8.5pt', color: '#666', fontWeight: '500', marginTop: '6px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 12px', fontSize: '8pt', color: '#666', fontWeight: '500', marginTop: '4px' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>📞 {baseCV.contact?.phone}</span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>✉️ {baseCV.contact?.email}</span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>🔗 {baseCV.contact?.linkedin}</span>
@@ -831,9 +839,9 @@ function App() {
                   </div>
 
                   {/* Profile */}
-                  <div style={{ marginBottom: '16px' }}>
-                    <h3 style={{ fontSize: '8.5pt', color: '#333333', fontWeight: '700', marginBottom: '10px', textTransform: 'uppercase', borderBottom: '1px solid #CCC', paddingBottom: '2px' }}>Perfil Profesional</h3>
-                    <div style={{ fontSize: '8.5pt', lineHeight: '1.35', color: '#444', textAlign: 'left' }}>
+                  <div style={{ marginBottom: '12px' }}>
+                    <h3 style={{ fontSize: '8pt', color: '#333333', fontWeight: '700', marginBottom: '6px', textTransform: 'uppercase', borderBottom: '1px solid #CCC', paddingBottom: '2px' }}>Perfil Profesional</h3>
+                    <div style={{ fontSize: '8pt', lineHeight: '1.3', color: '#444', textAlign: 'left' }}>
                       {(() => {
                         const s = tailoredData?.tailoredCV?.summary || baseCV.summary;
                         return (s && s.split(/\s+/).length >= 10)
@@ -844,23 +852,23 @@ function App() {
                   </div>
 
                   {/* Experience */}
-                  <div style={{ marginBottom: '20px' }}>
-                    <h3 style={{ fontSize: '8.5pt', color: '#333333', fontWeight: '700', marginBottom: '22px', textTransform: 'uppercase', borderBottom: '1px solid #CCC', paddingBottom: '2px' }}>Experiencia</h3>
+                  <div style={{ marginBottom: '14px' }}>
+                    <h3 style={{ fontSize: '8pt', color: '#333333', fontWeight: '700', marginBottom: '8px', textTransform: 'uppercase', borderBottom: '1px solid #CCC', paddingBottom: '2px' }}>Experiencia</h3>
                     <div style={{ width: '100%' }}>
                       {(tailoredData?.tailoredCV?.experience || baseCV.experience).slice(0, 3).map((exp, idx) => {
                         return (
-                          <div key={idx} style={{ paddingBottom: '10px', width: '100%' }}>
+                          <div key={idx} style={{ paddingBottom: '6px', width: '100%' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '1px', width: '100%' }}>
-                              <h4 style={{ fontSize: '8.5pt', margin: 0, color: '#333333', fontWeight: '700' }}>{exp.title}</h4>
-                              <span style={{ fontSize: '8.5pt', color: '#666', whiteSpace: 'nowrap', marginLeft: '8px' }}>{exp.period}</span>
+                              <h4 style={{ fontSize: '8pt', margin: 0, color: '#333333', fontWeight: '700' }}>{exp.title}</h4>
+                              <span style={{ fontSize: '7.8pt', color: '#666', whiteSpace: 'nowrap', marginLeft: '8px' }}>{exp.period}</span>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '2px', width: '100%' }}>
-                              <span style={{ fontSize: '8.5pt', color: '#005C53', fontWeight: '600' }}>{exp.company}</span>
-                              <span style={{ fontSize: '8.5pt', color: '#666', whiteSpace: 'nowrap', marginLeft: '8px' }}>{exp.location}</span>
+                              <span style={{ fontSize: '8pt', color: '#005C53', fontWeight: '600' }}>{exp.company}</span>
+                              <span style={{ fontSize: '7.8pt', color: '#666', whiteSpace: 'nowrap', marginLeft: '8px' }}>{exp.location}</span>
                             </div>
-                            <ul style={{ margin: 0, paddingLeft: '14px', fontSize: '8.5pt', color: '#444', lineHeight: '1.35', listStyleType: 'disc' }}>
+                            <ul style={{ margin: 0, paddingLeft: '14px', fontSize: '8pt', color: '#444', lineHeight: '1.28', listStyleType: 'disc' }}>
                               {exp.description.filter((d: string) => d.trim() !== '').slice(0, 3).map((desc, i) => (
-                                <li key={i} style={{ marginBottom: '10px' }}>{desc}</li>
+                                <li key={i} style={{ marginBottom: '3.5px' }}>{desc}</li>
                               ))}
                             </ul>
                           </div>
@@ -870,9 +878,9 @@ function App() {
                   </div>
 
                   {/* Certificaciones */}
-                  <div style={{ marginTop: '4px' }}>
-                    <h3 style={{ fontSize: '8.5pt', color: '#333333', fontWeight: '700', marginBottom: '10px', textTransform: 'uppercase', borderBottom: '1px solid #CCC', paddingBottom: '2px' }}>Certificación</h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', fontSize: '8.5pt', color: '#444', lineHeight: '1.4' }}>
+                  <div style={{ marginTop: '2px', marginBottom: '10px' }}>
+                    <h3 style={{ fontSize: '8pt', color: '#333333', fontWeight: '700', marginBottom: '5px', textTransform: 'uppercase', borderBottom: '1px solid #CCC', paddingBottom: '2px' }}>Certificación</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', fontSize: '8pt', color: '#444', lineHeight: '1.25' }}>
                       {(tailoredData?.tailoredCV?.certifications || baseCV.certifications).slice(0, 5).map((cert, idx) => (
                         <div key={idx}>• {cert}</div>
                       ))}
@@ -881,9 +889,9 @@ function App() {
 
                   {/* Portfolio/Proyectos */}
                   {(tailoredData?.tailoredCV?.portfolio || baseCV.portfolio).length > 0 && (
-                    <div style={{ marginTop: '6px' }}>
-                      <h3 style={{ fontSize: '8.5pt', color: '#333333', fontWeight: '700', marginBottom: '10px', textTransform: 'uppercase', borderBottom: '1px solid #CCC', paddingBottom: '2px' }}>Proyectos</h3>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '8.5pt', color: '#444', lineHeight: '1.35' }}>
+                    <div style={{ marginTop: '4px' }}>
+                      <h3 style={{ fontSize: '8pt', color: '#333333', fontWeight: '700', marginBottom: '5px', textTransform: 'uppercase', borderBottom: '1px solid #CCC', paddingBottom: '2px' }}>Proyectos</h3>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '8pt', color: '#444', lineHeight: '1.25' }}>
                         {(tailoredData?.tailoredCV?.portfolio || baseCV.portfolio).slice(0, 2).map((item, idx) => (
                           <div key={idx}>
                             <div style={{ fontWeight: '700', color: '#333' }}>{item.title}</div>
@@ -897,40 +905,40 @@ function App() {
               </td>
 
               {/* RIGHT COLUMN (Teal) */}
-              <td style={{ width: '278px', backgroundColor: '#005C53', padding: 0, color: '#FFFFFF', verticalAlign: 'top' }}>
+              <td style={{ width: '278px', height: '1122px', backgroundColor: '#005C53', padding: 0, color: '#FFFFFF', verticalAlign: 'top' }}>
                 {/* --- HOJA 1 RIGHT --- */}
-                <div style={{ padding: '24px 20px 15px 20px', width: '100%', boxSizing: 'border-box' }}>
+                <div style={{ padding: '20px 16px 10px 16px', width: '100%', boxSizing: 'border-box' }}>
                   {/* Photo - centrada perfectamente */}
-                  <div style={{ marginBottom: '18px', width: '100%', display: 'flex', justifyContent: 'center' }}>
-                    <img src={photoBase64 || baseCV.contact?.photoUrl || ''} style={{ width: '110px', height: '110px', borderRadius: '4px', border: '3px solid rgba(255,255,255,0.4)', backgroundColor: '#fff', objectFit: 'cover', objectPosition: 'top center', display: 'block', margin: '0 auto' }} crossOrigin="anonymous" alt="Perfil" />
+                  <div style={{ marginBottom: '12px', width: '100%', display: 'flex', justifyContent: 'center' }}>
+                    <img src={photoBase64 || baseCV.contact?.photoUrl || ''} style={{ width: '92px', height: '92px', borderRadius: '4px', border: '2.5px solid rgba(255,255,255,0.4)', backgroundColor: '#fff', objectFit: 'cover', objectPosition: 'top center', display: 'block', margin: '0 auto' }} crossOrigin="anonymous" alt="Perfil" />
                   </div>
 
                   {/* Fortalezas */}
                   {(tailoredData?.tailoredCV?.strengths && tailoredData.tailoredCV.strengths.length > 0) && (
-                    <div style={{ marginBottom: '16px' }}>
-                      <h3 style={{ fontSize: '8.5pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '4px', margin: '0 0 4px 0' }}>Fortalezas</h3>
-                      <div style={{ fontSize: '8.5pt', color: 'rgba(255,255,255,0.95)', lineHeight: '1.4' }}>
+                    <div style={{ marginBottom: '10px' }}>
+                      <h3 style={{ fontSize: '8pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.8px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '3px', margin: '0 0 4px 0' }}>Fortalezas</h3>
+                      <div style={{ fontSize: '7.8pt', color: 'rgba(255,255,255,0.95)', lineHeight: '1.2' }}>
                         {tailoredData.tailoredCV.strengths.slice(0, 5).map((str, i) => (
-                          <div key={i} style={{ marginBottom: '4px' }}>▸ {str}</div>
+                          <div key={i} style={{ marginBottom: '2.5px' }}>▸ {str}</div>
                         ))}
                       </div>
                     </div>
                   )}
 
                   {/* Habilidades */}
-                  <div style={{ marginBottom: '16px' }}>
-                    <h3 style={{ fontSize: '8.5pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '4px', margin: '0 0 4px 0' }}>Habilidades</h3>
-                    <div style={{ fontSize: '8.5pt', color: 'rgba(255,255,255,0.95)', lineHeight: '1.4' }}>
+                  <div style={{ marginBottom: '10px' }}>
+                    <h3 style={{ fontSize: '8pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.8px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '3px', margin: '0 0 4px 0' }}>Habilidades</h3>
+                    <div style={{ fontSize: '7.8pt', color: 'rgba(255,255,255,0.95)', lineHeight: '1.2' }}>
                       {(tailoredData?.tailoredCV?.skills || baseCV.skills).slice(0, 5).map((skill, i) => (
-                        <div key={i} style={{ marginBottom: '4px' }}>▸ {skill}</div>
+                        <div key={i} style={{ marginBottom: '2.5px' }}>▸ {skill}</div>
                       ))}
                     </div>
                   </div>
 
                   {/* Competencias */}
-                  <div style={{ marginBottom: '16px' }}>
-                    <h3 style={{ fontSize: '8.5pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '4px', margin: '0 0 4px 0' }}>Competencias</h3>
-                    <div style={{ fontSize: '8.5pt', color: 'rgba(255,255,255,0.95)', lineHeight: '1.4' }}>
+                  <div style={{ marginBottom: '10px' }}>
+                    <h3 style={{ fontSize: '8pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.8px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '3px', margin: '0 0 4px 0' }}>Competencias</h3>
+                    <div style={{ fontSize: '7.8pt', color: 'rgba(255,255,255,0.95)', lineHeight: '1.2' }}>
                       {(() => {
                         const currentSkills = (tailoredData?.tailoredCV?.skills || baseCV.skills).slice(0, 5);
                         const hasLeadershipSkill = currentSkills.some(s => s.toLowerCase().includes('liderazgo'));
@@ -948,11 +956,11 @@ function App() {
                           }
                         }
 
-                        return cleanAreas.slice(0, 5).map((area, i) => (
-                          <div key={i} style={{ marginBottom: '4px' }}>
+                        return cleanAreas.slice(0, 4).map((area, i) => (
+                          <div key={i} style={{ marginBottom: '3.5px' }}>
                             <span style={{ fontWeight: '700', color: '#FFFFFF' }}>▸ {area.title}</span>
                             {area.skills && area.skills.length > 0 && (
-                              <div style={{ paddingLeft: '10px', fontSize: '7.5pt', color: 'rgba(255,255,255,0.75)', lineHeight: '1.2', marginTop: '2px', fontWeight: '400' }}>
+                              <div style={{ paddingLeft: '8px', fontSize: '7.2pt', color: 'rgba(255,255,255,0.85)', lineHeight: '1.15', marginTop: '1px', fontWeight: '400' }}>
                                 {area.skills.join(' • ')}
                               </div>
                             )}
@@ -962,24 +970,24 @@ function App() {
                     </div>
                   </div>
                   {/* Educación / Estudios */}
-                  <div style={{ marginBottom: '16px' }}>
-                    <h3 style={{ fontSize: '8.5pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '4px', margin: '0 0 4px 0' }}>Estudios</h3>
+                  <div style={{ marginBottom: '10px' }}>
+                    <h3 style={{ fontSize: '8pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.8px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '3px', margin: '0 0 4px 0' }}>Estudios</h3>
                     {baseCV.education.map((edu, idx) => (
-                      <div key={idx} style={{ marginBottom: '10px' }}>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', marginBottom: '2px' }}>
-                          <span style={{ fontSize: '8.5pt', fontWeight: '700', color: '#FFFFFF' }}>{edu.degree}</span>
-                          <span style={{ fontSize: '8.5pt', color: 'rgba(255,255,255,0.9)' }}>{edu.period}</span>
+                      <div key={idx} style={{ marginBottom: '5px' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0px', marginBottom: '1px' }}>
+                          <span style={{ fontSize: '7.8pt', fontWeight: '700', color: '#FFFFFF' }}>{edu.degree}</span>
+                          {edu.period && <span style={{ fontSize: '7.2pt', color: 'rgba(255,255,255,0.85)' }}>{edu.period}</span>}
                         </div>
-                        <div style={{ fontSize: '8.5pt', color: 'rgba(255,255,255,0.8)' }}>{edu.institution}</div>
+                        <div style={{ fontSize: '7.2pt', color: 'rgba(255,255,255,0.8)' }}>{edu.institution}</div>
                       </div>
                     ))}
                   </div>
                   {/* Idiomas */}
-                  <div style={{ marginBottom: '15px' }}>
-                    <h3 style={{ fontSize: '8.5pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '4px', margin: '0 0 4px 0' }}>Idiomas</h3>
-                    <div style={{ marginTop: '6px' }}>
+                  <div style={{ marginBottom: '0px' }}>
+                    <h3 style={{ fontSize: '8pt', color: '#FFFFFF', fontWeight: '800', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.8px', borderBottom: '1px solid rgba(255,255,255,0.4)', paddingBottom: '3px', margin: '0 0 4px 0' }}>Idiomas</h3>
+                    <div style={{ marginTop: '4px' }}>
                       {baseCV.languages?.map((lang, idx) => (
-                        <div key={idx} style={{ marginBottom: '22px', fontSize: '8.5pt', color: 'rgba(255,255,255,0.95)' }}>
+                        <div key={idx} style={{ marginBottom: '4px', fontSize: '7.8pt', color: 'rgba(255,255,255,0.95)' }}>
                           <span>{lang.language}</span>
                           <span style={{ fontWeight: '700', color: '#FFD580', marginLeft: '6px' }}>— {lang.level}</span>
                         </div>
